@@ -1,0 +1,64 @@
+{
+  "mappings": [
+    {
+      "name": "Products - List all",
+      "request": { "method": "GET", "urlPath": "/products" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "data": [
+            { "id": "4", "name": "Sauce Labs Backpack", "description": "Carry all the things", "price": 29.99, "category": "bags", "inStock": true, "imageUrl": "/images/backpack.jpg" },
+            { "id": "0", "name": "Sauce Labs Bike Light", "description": "A red light",           "price": 9.99,  "category": "lights", "inStock": true, "imageUrl": "/images/light.jpg" },
+            { "id": "1", "name": "Sauce Labs Bolt T-Shirt","description": "A t-shirt",            "price": 15.99, "category": "apparel","inStock": true, "imageUrl": "/images/tshirt.jpg" }
+          ],
+          "total": 3,
+          "page": 1,
+          "pageSize": 10
+        }
+      }
+    },
+    {
+      "name": "Products - Single product",
+      "request": { "method": "GET", "urlPathPattern": "/products/([a-zA-Z0-9-]+)" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "id": "4",
+          "name": "Sauce Labs Backpack",
+          "description": "Carry all the things with the sleek, streamlined Sly Pack",
+          "price": 29.99,
+          "category": "bags",
+          "inStock": true,
+          "imageUrl": "/images/backpack.jpg"
+        }
+      }
+    },
+    {
+      "name": "Products - 404 for non-existent",
+      "request": { "method": "GET", "url": "/products/non-existent-id-xyz" },
+      "response": {
+        "status": 404,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": { "message": "Product not found", "code": "NOT_FOUND", "status": 404 }
+      }
+    },
+    {
+      "name": "Products - Search",
+      "request": { "method": "GET", "urlPath": "/products/search" },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "data": [
+            { "id": "4", "name": "Sauce Labs Backpack", "description": "Carry all the things", "price": 29.99, "category": "bags", "inStock": true, "imageUrl": "" }
+          ],
+          "total": 1,
+          "page": 1,
+          "pageSize": 10
+        }
+      }
+    }
+  ]
+}

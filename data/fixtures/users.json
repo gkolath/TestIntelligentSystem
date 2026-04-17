@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "id": "user-standard-001",
+      "username": "standard_user",
+      "password": "secret_sauce",
+      "firstName": "Standard",
+      "lastName": "User",
+      "email": "standard_user@test.com",
+      "role": "user"
+    },
+    {
+      "id": "user-locked-001",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "firstName": "Locked",
+      "lastName": "Out",
+      "email": "locked@test.com",
+      "role": "user"
+    },
+    {
+      "id": "user-problem-001",
+      "username": "problem_user",
+      "password": "secret_sauce",
+      "firstName": "Problem",
+      "lastName": "User",
+      "email": "problem@test.com",
+      "role": "user"
+    },
+    {
+      "id": "user-perf-001",
+      "username": "performance_glitch_user",
+      "password": "secret_sauce",
+      "firstName": "Perf",
+      "lastName": "Glitch",
+      "email": "perf@test.com",
+      "role": "user"
+    }
+  ]
+}

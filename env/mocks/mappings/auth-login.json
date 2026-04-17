@@ -1,0 +1,77 @@
+{
+  "mappings": [
+    {
+      "name": "Login - Success (standard_user)",
+      "request": {
+        "method": "POST",
+        "url": "/auth/login",
+        "bodyPatterns": [
+          { "matchesJsonPath": "$.username" }
+        ],
+        "bodyPatterns": [
+          {
+            "equalToJson": { "username": "standard_user", "password": "secret_sauce" },
+            "ignoreArrayOrder": true,
+            "ignoreExtraElements": false
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "token": "mock-jwt-token-standard-user-abc123xyz",
+          "userId": "user-standard-001",
+          "expiresIn": 3600
+        }
+      }
+    },
+    {
+      "name": "Login - 401 wrong credentials",
+      "request": {
+        "method": "POST",
+        "url": "/auth/login",
+        "bodyPatterns": [
+          {
+            "matchesJsonPath": "$.password",
+            "doesNotMatch": "secret_sauce"
+          }
+        ]
+      },
+      "response": {
+        "status": 401,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "message": "Invalid username or password",
+          "code": "INVALID_CREDENTIALS",
+          "status": 401
+        }
+      }
+    },
+    {
+      "name": "Logout - Success",
+      "request": { "method": "POST", "url": "/auth/logout" },
+      "response": { "status": 204 }
+    },
+    {
+      "name": "Get Profile - Authenticated",
+      "request": {
+        "method": "GET",
+        "url": "/auth/me",
+        "headers": {
+          "Authorization": { "contains": "Bearer" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "id": "user-standard-001",
+          "username": "standard_user",
+          "email": "standard_user@test.com",
+          "role": "user"
+        }
+      }
+    }
+  ]
+}
